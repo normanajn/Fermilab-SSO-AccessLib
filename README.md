@@ -1,4 +1,3 @@
-
 ## Fermi SSO signon for Scripts
 
 This is a Session subclass for the Python requests library that will let scripts sign into Fermilab SSO with a user name and password, with a Kerberos ticket, with a YubiKey's PIV certificate, or with cookies saved from an earlier login.
@@ -11,15 +10,18 @@ Alternatively the cookies from one successful login (including a browser login t
 ### Install
 
 ```
-pip install .                # password and cookie-jar modes: requests only
-pip install '.[kerberos]'    # adds requests-gssapi for --auth kerberos
+pip install fermi-sso-accesslib               # password and cookie-jar modes: requests only
+pip install 'fermi-sso-accesslib[kerberos]'   # adds requests-gssapi for --auth kerberos
 ```
 
+The PyPI distribution is `Fermi-SSO-AccessLib`; the import name is
+`requests_fermi_sso`. From a checkout, `pip install .` / `pip install '.[kerberos]'`.
+
 The YubiKey mode needs system tools (OpenSSL 3, the pkcs11 engine, a PKCS#11
-module); see [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+module); see [docs/DEPENDENCIES.md](https://github.com/normanajn/Fermilab-SSO-AccessLib/blob/main/docs/DEPENDENCIES.md).
 
 This also installs the `fermi-sso-probe`, `fermi-sso-cookies`, `fermi-sso-jar`
-and `fermi-sso-jar-tui` commands; `pip install '.[gui]'` adds PySide6 for
+and `fermi-sso-jar-tui` commands; `pip install 'fermi-sso-accesslib[gui]'` adds PySide6 for
 `fermi-sso-jar-gui`. For development:
 
 ```
@@ -48,7 +50,7 @@ With a `kinit` ticket no password is needed. Install the optional dependency
 and pick the method:
 
 ```
-pip install '.[kerberos]'
+pip install 'fermi-sso-accesslib[kerberos]'
 fermi-sso-probe -a kerberos -c ~/.fermi_sso.cookies
 ```
 
@@ -212,9 +214,9 @@ See `man ./man/install-claude-skills.sh.1`.
 
 ### Documentation
 
-- [docs/EXAMPLES.md](docs/EXAMPLES.md) — copy-paste recipes for DocDB, the shift scheduler, Mu2eTalks, ServiceNow, Kerberos, the YubiKey, and CILogon device codes
-- [docs/HOWTO.md](docs/HOWTO.md) — install, credentials, troubleshooting
-- [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) — external dependencies per authentication method, with install commands per platform
+- [docs/EXAMPLES.md](https://github.com/normanajn/Fermilab-SSO-AccessLib/blob/main/docs/EXAMPLES.md) — copy-paste recipes for DocDB, the shift scheduler, Mu2eTalks, ServiceNow, Kerberos, the YubiKey, and CILogon device codes
+- [docs/HOWTO.md](https://github.com/normanajn/Fermilab-SSO-AccessLib/blob/main/docs/HOWTO.md) — install, credentials, troubleshooting
+- [docs/DEPENDENCIES.md](https://github.com/normanajn/Fermilab-SSO-AccessLib/blob/main/docs/DEPENDENCIES.md) — external dependencies per authentication method, with install commands per platform
 - `examples/` — small hand-run scripts; start with `check_cdcvs_login.py`
 - `man ./man/bootstrap.sh.1` — the bootstrap script
 - `man ./man/install-claude-skills.sh.1` — the Claude Code skills installer
@@ -224,7 +226,8 @@ See `man ./man/install-claude-skills.sh.1`.
 - `man ./man/fermi_sso_jar_tui.1`, `man ./man/fermi_sso_jar_gui.1` — the terminal and Qt viewers
 - `man ./man/fermi_sso_sites.5` — the site catalog file format
 - `man ./man/FermiSSOSession.3` — the library API
-- [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) — design decisions, phase status, test and compatibility matrices
+- [docs/PROJECT_STATUS.md](https://github.com/normanajn/Fermilab-SSO-AccessLib/blob/main/docs/PROJECT_STATUS.md) — design decisions, phase status, test and compatibility matrices
+- [docs/RELEASING.md](https://github.com/normanajn/Fermilab-SSO-AccessLib/blob/main/docs/RELEASING.md) — building and publishing to PyPI
 
 ### Tests
 

@@ -85,7 +85,10 @@ def test_load_env_file_warns_when_world_readable(tmp_path):
     os.chmod(str(path), 0o644)
     warnings = []
     probe.load_env_file(str(path), warn=warnings.append)
-    assert any("readable by group/other" in w for w in warnings)
+    if os.name == "nt":
+        assert warnings == []  # no POSIX modes on NTFS; the check is skipped
+    else:
+        assert any("readable by group/other" in w for w in warnings)
 
 
 def test_load_env_file_quiet_when_mode_is_600(tmp_path):
