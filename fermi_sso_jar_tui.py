@@ -17,8 +17,11 @@ Settings resolve as for fermi_sso_jar(1): commandline > environment >
 """
 
 import argparse
-import curses
-import curses.textpad
+try:
+    import curses
+    import curses.textpad
+except ImportError:  # CPython on Windows ships no _curses; windows-curses provides it
+    curses = None
 import os
 import queue
 import sys
@@ -450,6 +453,10 @@ def main(argv=None) -> int:
         return 2
     if not sys.stdout.isatty():
         print("error: fermi-sso-jar-tui needs a terminal; use fermi-sso-jar for scripts", file=sys.stderr)
+        return 2
+    if curses is None:
+        print("error: the curses module is not available; on Windows run "
+              "'pip install windows-curses' (or use fermi-sso-jar-gui)", file=sys.stderr)
         return 2
 
     def start(stdscr):

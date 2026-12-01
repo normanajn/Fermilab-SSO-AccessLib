@@ -39,7 +39,8 @@ classifiers = [
 ]
 # PyYAML reads the site catalog files (config/sites.yaml, ~/.fermi_sso/sites.yaml)
 # for fermi-sso-jar; the catalog also accepts JSON, but YAML is the documented format.
-dependencies = ["requests", "PyYAML"]
+# windows-curses supplies _curses for fermi-sso-jar-tui; CPython on Windows has none.
+dependencies = ["requests", "PyYAML", "windows-curses; sys_platform == 'win32'"]
 
 [project.optional-dependencies]
 kerberos = ["requests-gssapi"]

@@ -70,7 +70,7 @@ follows one such hop, with a size cap and an https check.
 
 Offline, through the scripted transport adapter in `tests/conftest.py`;
 no network or credentials. `python -m pytest tests/` on 2026-12-01
-(macOS, Python 3.12, PySide6 + pytest-qt installed): 330 passed, 0 skipped.
+(macOS, Python 3.12, PySide6 + pytest-qt installed): 331 passed, 0 skipped; also with `curses` import blocked (the Windows-without-windows-curses case).
 CI (`.github/workflows/tests.yml`) runs the same suite on every push and PR.
 
 | Area | File | What is covered |
@@ -92,7 +92,7 @@ any live login.
 |---|---|---|---|---|---|
 | macOS 26 | 3.12 | tested | tested by hand | tested offscreen, PySide6 6.12 | development platform |
 | Linux (CI: ubuntu-22.04 / ubuntu-latest) | 3.9, 3.13 | CI unit tests | by inspection (stdlib curses) | CI offscreen | scheduler recipe: crontab; 3.9 runs on 22.04 because 26.04 runners have no 3.9 |
-| Windows (CI: windows-latest) | 3.9, 3.13 | CI unit tests | needs `pip install windows-curses` | CI offscreen | scheduler recipe: schtasks; mode-600 checks and the `.env` permission warning are skipped on NT |
+| Windows (CI: windows-latest) | 3.9, 3.13 | CI unit tests | `windows-curses` installed by a platform marker; without it the TUI exits 2 with a hint | CI offscreen | scheduler recipe: schtasks; mode-600 checks and the `.env` permission warning are skipped on NT |
 | macOS (CI: macos-latest) | 3.9, 3.13 | CI unit tests | n/a in CI | CI offscreen | |
 
 Python 3.9 compatibility is maintained by inspection: no `match`, no
