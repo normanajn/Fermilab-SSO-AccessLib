@@ -145,7 +145,9 @@ def load_env_file(path: Optional[str], warn=None) -> Dict[str, str]:
         if warn:
             warn(f"warning: cannot read env file {path}: {exc}")
         return {}
-    if warn:
+    # NTFS has no POSIX permission bits: os.stat reports 0o666 for any
+    # writable file, so the check would always fire and cannot be acted on.
+    if warn and os.name != "nt":
         try:
             mode = os.stat(path).st_mode
             if mode & (stat.S_IRGRP | stat.S_IROTH):

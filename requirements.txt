@@ -1,6 +1,7 @@
-# Runtime dependencies for requests-fermi-sso.
+# Runtime dependencies for Fermi-SSO-AccessLib (pyproject.toml is authoritative).
 # Install with: pip install -r requirements.txt
 requests
+windows-curses; sys_platform == "win32"   # curses for fermi-sso-jar-tui on Windows
 PyYAML          # site catalog files for fermi-sso-jar (config/sites.yaml, ~/.fermi_sso/sites.yaml)
 
 # Optional: the Qt cookie-jar viewer (fermi-sso-jar-gui). PyQt6 works too.

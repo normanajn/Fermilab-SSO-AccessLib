@@ -118,7 +118,8 @@ def test_session_cookies_are_written_not_dropped(tmp_path):
 def test_save_creates_file_mode_600(tmp_path):
     path = str(tmp_path / "cookies.txt")
     _jar_session().save_cookies(path)
-    assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
+    if os.name != "nt":
+        assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
     assert not [f for f in os.listdir(str(tmp_path)) if f.endswith(".tmp")]
 
 
@@ -269,8 +270,9 @@ def test_missing_cookie_file_raises_from_explicit_load(tmp_path):
 
 def test_cookie_file_expands_tilde(monkeypatch, tmp_path):
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))  # what expanduser reads on Windows
     s = FermiSSOSession(cookie_file="~/jar.txt")
-    assert s.cookie_file == str(tmp_path / "jar.txt")
+    assert os.path.normpath(s.cookie_file) == str(tmp_path / "jar.txt")
 
 
 def test_cookie_kwargs_are_not_passed_to_requests_session(tmp_path):

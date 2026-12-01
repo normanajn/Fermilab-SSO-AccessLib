@@ -596,3 +596,19 @@ def test_open_session_without_a_site_just_loads_the_jar(mgr, mounted):
     tool._write_jar(mgr.jar, "netscape", cookies)
     s = tool.open_session(jar=mgr.jar, catalog=mgr.catalog, env_file=os.devnull, credential=tool.Credential())
     assert s.cookies_loaded == 4  # the expired glide cookie is skipped
+
+
+# --------------------------------------------------------------------------
+# the terminal viewer without curses (CPython on Windows without windows-curses)
+# --------------------------------------------------------------------------
+
+
+def test_tui_without_curses_exits_with_a_hint(tmp_path, capsys, monkeypatch):
+    import sys
+
+    import fermi_sso_jar_tui as tui
+
+    monkeypatch.setattr(tui, "curses", None)
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    assert tui.main(["--no-env-file", "-c", str(tmp_path / "jar.cookies")]) == 2
+    assert "windows-curses" in capsys.readouterr().err
